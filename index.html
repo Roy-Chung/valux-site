@@ -233,6 +233,41 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .film-note{margin-top:18px;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.035);font-size:13px;line-height:1.62;color:#9FACC7;word-break:keep-all}
 .film-note b{color:#fff;font-weight:600}
 
+/* film tabs (3-type selector) */
+#film{scroll-margin-top:calc(var(--hdr) + 8px)}
+.js #film.reveal{transform:none} /* keep #film anchor offset exact before the reveal transition runs */
+.film-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:var(--indigo);border-radius:16px;box-shadow:0 26px 44px -34px rgba(16,25,54,.65)}
+.film-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;width:100%;padding:13px 16px 12px;border:0;border-radius:11px;background:transparent;color:#fff;cursor:pointer;text-align:left;transition:background .25s,box-shadow .25s}
+.film-tab .ft-t{display:block;font-size:clamp(14px,1.45vw,17px);font-weight:700;letter-spacing:-.025em;line-height:1.3;color:#E6EAF4;word-break:keep-all;transition:color .25s}
+.film-tab .ft-s{display:block;margin-top:2px;font-family:'Barlow Condensed','Pretendard',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.09em;line-height:1.35;color:#8390AD;word-break:keep-all;transition:color .25s}
+.film-tab:hover{background:rgba(255,255,255,.06)}
+.film-tab[aria-selected="true"]{background:#fff;box-shadow:0 14px 28px -20px rgba(0,0,0,.7)}
+.film-tab[aria-selected="true"] .ft-t{color:var(--indigo)}
+.film-tab[aria-selected="true"] .ft-s{color:var(--teal-ink)}
+.film-tab[aria-selected="true"]::before{content:"";position:absolute;left:16px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
+.filmshow .film{margin-top:14px}
+.film-panel:focus-visible{outline:2px solid var(--teal-bright);outline-offset:4px;border-radius:18px}
+.filmshow .story{margin-top:clamp(30px,3.6vw,46px)}
+.story-grid.story-grid--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,16px);margin-top:clamp(22px,2.6vw,32px)}
+.story-grid--4 .story-body{padding:14px 15px 18px}
+.story-grid--4 .story-body h4{font-size:clamp(15.5px,1.35vw,17px);line-height:1.36}
+.story-grid--4 .story-body p{margin-top:7px;font-size:clamp(12.5px,1.05vw,13.5px);line-height:1.62}
+.story-grid--4 .story-chip{top:10px;left:10px;min-width:36px;height:28px;padding:0 7px;font-size:14.5px}
+.story-grid--4 .story-zoom{right:10px;bottom:10px;width:30px;height:30px}
+@media (max-width:980px){
+  .story-grid.story-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .film-tabs{gap:5px;padding:5px;border-radius:14px}
+  .film-tab{padding:11px 11px 10px;border-radius:10px}
+  .film-tab .ft-t{font-size:14px}
+  .film-tab .ft-s{font-size:11.5px;letter-spacing:.03em}
+  .film-tab[aria-selected="true"]::before{left:11px;width:22px}
+}
+@media (max-width:560px){
+  .story-grid.story-grid--4{grid-template-columns:1fr}
+}
+
 /* ---------------- Vision ---------------- */
 .vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,16px);margin-top:clamp(32px,4vw,46px)}
 .vpill{background:rgba(255,255,255,.045);border:1px solid var(--indigo-line);border-radius:14px;padding:clamp(22px,2.4vw,30px)}
@@ -499,80 +534,97 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
         </ol>
       </div>
 
-      <!-- Storyboard -->
-      <div class="story">
-        <div class="story-head reveal">
-          <p class="eyebrow"><span class="bar" aria-hidden="true"></span>MATCHING STORY <span class="eb-ko">베이커리사장님 A · 예비창업주 B</span></p>
-          <h3>빈 베이커리카페가 1개월 테스트로,<br>다시 열리다</h3>
-        </div>
-        <div class="story-grid">
-          <button class="story-card reveal" type="button" data-lb="0" style="--d:.03s" aria-label="스토리보드 01 크게 보기 — 베이커리사장님 A">
-            <div class="story-media">
-              <img src="assets/story-01.jpg" alt="빈 시간의 베이커리 매장에서 휴대폰을 보며 고민하는 베이커리사장님 A" width="1120" height="630" loading="lazy">
-              <span class="story-chip">01</span>
-              <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-            </div>
-            <div class="story-body">
-              <h4>베이커리사장님 A</h4>
-              <p>구조조정과 건강 악화로 월세 부담을 안게 된 50대 베이커리카페 사장. 비어 있는 시간의 매장을 공간으로 등록했습니다.</p>
-            </div>
+      <!-- Film & Matching Story · 3-type tabs (중장년 재창업 / 청년 창업 지원 / 지자체 상생 모델) -->
+      <div class="filmshow reveal" id="film">
+        <div class="film-tabs" role="tablist" aria-label="VALUEX · ValueFit 유형별 영상과 매칭 스토리">
+          <button class="film-tab" type="button" role="tab" id="tab-mid" aria-selected="true" aria-controls="filmPanel" data-tab="mid">
+            <span class="ft-t">중장년 재창업</span>
+            <span class="ft-s">75초 · 기본 대표 사례</span>
           </button>
-          <button class="story-card reveal" type="button" data-lb="1" style="--d:.09s" aria-label="스토리보드 02 크게 보기 — 예비창업주 B">
-            <div class="story-media">
-              <img src="assets/story-02.jpg" alt="노트북으로 ValueFit을 함께 살펴보는 예비창업주 B 부부" width="1120" height="630" loading="lazy">
-              <span class="story-chip c-indigo">02</span>
-              <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-            </div>
-            <div class="story-body">
-              <h4>예비창업주 B</h4>
-              <p>퇴직을 앞둔 50대 초반 부부. ValueFit 창업 DNA 추천으로 베이커리카페 적합성을 확인하고, 베이커리사장님 A의 매장과 매칭됐습니다.</p>
-            </div>
+          <button class="film-tab" type="button" role="tab" id="tab-youth" aria-selected="false" aria-controls="filmPanel" data-tab="youth" tabindex="-1">
+            <span class="ft-t">청년 창업 지원</span>
+            <span class="ft-s">50초 · EP.01</span>
           </button>
-          <button class="story-card reveal" type="button" data-lb="2" style="--d:.03s" aria-label="스토리보드 03 크게 보기 — 1개월 실전 테스트">
-            <div class="story-media">
-              <img src="assets/story-03.jpg" alt="앞치마를 입고 손님에게 빵을 건네는 예비창업주 B 부부" width="1120" height="630" loading="lazy">
-              <span class="story-chip">03</span>
-              <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-            </div>
-            <div class="story-body">
-              <h4>1개월 실전 테스트</h4>
-              <p>앞치마를 입고 직접 매장을 운영하며 빵과 커피를 건넸습니다. 매출·동선·손님 반응을 실제로 검증했습니다.</p>
-            </div>
-          </button>
-          <button class="story-card reveal" type="button" data-lb="3" style="--d:.09s" aria-label="스토리보드 04 크게 보기 — 상생 매칭">
-            <div class="story-media">
-              <img src="assets/story-04.jpg" alt="매장에서 악수하며 양도·양수를 마무리하는 베이커리사장님 A와 예비창업주 B" width="1120" height="630" loading="lazy">
-              <span class="story-chip c-mag">04</span>
-              <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-            </div>
-            <div class="story-body">
-              <h4>상생 매칭, 다시 열린 문</h4>
-              <p>1개월 테스트 뒤 연장과 양도·양수로 이어졌습니다. 베이커리사장님 A는 건강 회복에 집중하고, 예비창업주 B는 검증된 매장으로 확신 있게 창업했습니다.</p>
-            </div>
+          <button class="film-tab" type="button" role="tab" id="tab-gov" aria-selected="false" aria-controls="filmPanel" data-tab="gov" tabindex="-1">
+            <span class="ft-t">지자체 상생 모델</span>
+            <span class="ft-s">50초 · EP.02</span>
           </button>
         </div>
-        <div class="results reveal">
-          <div class="result"><b>베이커리사장님 A</b><span>월세 부담 해소 · 건강 회복에 집중</span></div>
-          <div class="result"><b>예비창업주 B</b><span>검증된 매장을 확신 갖고 인수</span></div>
-          <div class="result"><b>상권</b><span>빈 점포 해소 · 유동인구 회복</span></div>
-        </div>
-        <p class="fine reveal">※ 실사풍 콘셉트 스토리보드(생성 이미지)로 실제 인물·매장이 아닌 대표 사례이며, 실제 거래 성과를 약속하지 않습니다. 양도·양수는 여러 활용 사례 중 하나입니다.</p>
-      </div>
 
-      <!-- Brand film -->
-      <div class="film reveal" id="film">
-        <div class="film-media">
-          <video class="film-video" controls playsinline preload="metadata" poster="assets/film-storyboard.jpg" aria-label="VALUEX · ValueFit 브랜드 소개 영상">
-            <source src="assets/valuefit-brand-film.mp4" type="video/mp4">
-            브라우저가 영상을 지원하지 않습니다. <a href="assets/valuefit-brand-film.mp4">브랜드 소개 영상 MP4 내려받기</a>
-          </video>
-        </div>
-        <div class="film-body">
-          <p class="flabel">BRAND FILM</p>
-          <h3>VALUEX · ValueFit 브랜드 소개 영상</h3>
-          <p class="film-meta">75초 · 6 SCENES · HD 720p</p>
-          <p>멈춰 선 공간과 새로운 도전이 만나 다시 열리는 과정을 여섯 씬으로 담은 브랜드 필름입니다.</p>
-          <p class="film-note"><b>소리 켜고 재생해 보세요.</b> 공실과 고뇌에서 시작해 ValueFit 창업 DNA, 1개월 실전 테스트, 모두의 상생까지 여섯 개의 씬을 담았습니다.</p>
+        <div class="film-panel" id="filmPanel" role="tabpanel" aria-labelledby="tab-mid" tabindex="0">
+          <div class="film">
+            <div class="film-media">
+              <video class="film-video" id="filmVideo" controls playsinline preload="metadata" poster="assets/film-storyboard.jpg" src="assets/valuefit-brand-film.mp4" aria-label="VALUEX · ValueFit 브랜드 소개 영상 (중장년 재창업 · 75초)">
+                브라우저가 영상을 지원하지 않습니다. <a href="assets/valuefit-brand-film.mp4" id="filmFallback">브랜드 소개 영상 MP4 내려받기</a>
+              </video>
+            </div>
+            <div class="film-body">
+              <p class="flabel" id="filmLabel">BRAND FILM · 중장년 재창업</p>
+              <h3 id="filmTitle">VALUEX · ValueFit 브랜드 소개 영상</h3>
+              <p class="film-meta" id="filmMeta">75초 · 6 SCENES · HD 720p</p>
+              <p id="filmSummary">멈춰 선 공간과 새로운 도전이 만나 다시 열리는 과정을 여섯 씬으로 담은 브랜드 필름입니다.</p>
+              <p class="film-note" id="filmNote"><b>소리 켜고 재생해 보세요.</b> 공실과 고뇌에서 시작해 ValueFit 창업 DNA, 1개월 실전 테스트, 모두의 상생까지 여섯 개의 씬을 담았습니다.</p>
+            </div>
+          </div>
+
+          <div class="story film-story">
+            <div class="story-head">
+              <p class="eyebrow"><span class="bar" aria-hidden="true"></span>MATCHING STORY <span class="eb-ko" id="storyKo">베이커리사장님 A · 예비창업주 B</span></p>
+              <h3 id="storyTitle">빈 베이커리카페가 1개월 테스트로,<br>다시 열리다</h3>
+            </div>
+            <div class="story-grid story-grid--4" id="storyGrid">
+              <button class="story-card" type="button" data-lb="0" aria-label="스토리보드 01 크게 보기 — 베이커리사장님 A">
+                <div class="story-media">
+                  <img src="assets/story-01.jpg" alt="빈 시간의 베이커리 매장에서 휴대폰을 보며 고민하는 베이커리사장님 A" width="1280" height="720" loading="lazy">
+                  <span class="story-chip">01</span>
+                  <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+                </div>
+                <div class="story-body">
+                  <h4>베이커리사장님 A</h4>
+                  <p>구조조정과 건강 악화로 월세 부담을 안게 된 50대 베이커리카페 사장. 비어 있는 시간의 매장을 공간으로 등록했습니다.</p>
+                </div>
+              </button>
+              <button class="story-card" type="button" data-lb="1" aria-label="스토리보드 02 크게 보기 — 예비창업주 B">
+                <div class="story-media">
+                  <img src="assets/story-02.jpg" alt="노트북으로 ValueFit을 함께 살펴보는 예비창업주 B 부부" width="1280" height="720" loading="lazy">
+                  <span class="story-chip c-indigo">02</span>
+                  <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+                </div>
+                <div class="story-body">
+                  <h4>예비창업주 B</h4>
+                  <p>퇴직을 앞둔 50대 초반 부부. ValueFit 창업 DNA 추천으로 베이커리카페 적합성을 확인하고, 베이커리사장님 A의 매장과 매칭됐습니다.</p>
+                </div>
+              </button>
+              <button class="story-card" type="button" data-lb="2" aria-label="스토리보드 03 크게 보기 — 1개월 실전 테스트">
+                <div class="story-media">
+                  <img src="assets/story-03.jpg" alt="앞치마를 입고 손님에게 빵을 건네는 예비창업주 B 부부" width="1280" height="720" loading="lazy">
+                  <span class="story-chip">03</span>
+                  <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+                </div>
+                <div class="story-body">
+                  <h4>1개월 실전 테스트</h4>
+                  <p>앞치마를 입고 직접 매장을 운영하며 빵과 커피를 건넸습니다. 매출·동선·손님 반응을 실제로 검증했습니다.</p>
+                </div>
+              </button>
+              <button class="story-card" type="button" data-lb="3" aria-label="스토리보드 04 크게 보기 — 상생 매칭, 다시 열린 문">
+                <div class="story-media">
+                  <img src="assets/story-04.jpg" alt="매장에서 악수하며 양도·양수를 마무리하는 베이커리사장님 A와 예비창업주 B" width="1280" height="720" loading="lazy">
+                  <span class="story-chip c-mag">04</span>
+                  <span class="story-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+                </div>
+                <div class="story-body">
+                  <h4>상생 매칭, 다시 열린 문</h4>
+                  <p>1개월 테스트 뒤 연장과 양도·양수로 이어졌습니다. 베이커리사장님 A는 건강 회복에 집중하고, 예비창업주 B는 검증된 매장으로 확신 있게 창업했습니다.</p>
+                </div>
+              </button>
+            </div>
+            <div class="results" id="storyResults">
+              <div class="result"><b>베이커리사장님 A</b><span>월세 부담 해소 · 건강 회복에 집중</span></div>
+              <div class="result"><b>예비창업주 B</b><span>검증된 매장을 확신 갖고 인수</span></div>
+              <div class="result"><b>상권</b><span>빈 점포 해소 · 유동인구 회복</span></div>
+            </div>
+            <p class="fine" id="storyFine">※ 실사풍 콘셉트 스토리보드(생성 이미지)로 실제 인물·매장이 아닌 대표 사례이며, 실제 거래 성과를 약속하지 않습니다. 양도·양수는 여러 활용 사례 중 하나입니다.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -844,16 +896,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
   }
 
   /* ---------- lightbox ---------- */
-  var items = [
-    {src:'assets/story-01.jpg', chip:'01', title:'베이커리사장님 A',
-     desc:'구조조정과 건강 악화로 월세 부담을 안게 된 50대 베이커리카페 사장. 비어 있는 시간의 매장을 공간으로 등록했습니다.'},
-    {src:'assets/story-02.jpg', chip:'02', title:'예비창업주 B',
-     desc:'퇴직을 앞둔 50대 초반 부부. ValueFit 창업 DNA 추천으로 베이커리카페 적합성을 확인하고, 베이커리사장님 A의 매장과 매칭됐습니다.'},
-    {src:'assets/story-03.jpg', chip:'03', title:'1개월 실전 테스트',
-     desc:'앞치마를 입고 직접 매장을 운영하며 빵과 커피를 건넸습니다. 매출·동선·손님 반응을 실제로 검증했습니다.'},
-    {src:'assets/story-04.jpg', chip:'04', title:'상생 매칭, 다시 열린 문',
-     desc:'1개월 테스트 뒤 연장과 양도·양수로 이어졌습니다. 베이커리사장님 A는 건강 회복에 집중하고, 예비창업주 B는 검증된 매장으로 확신 있게 창업했습니다.'}
-  ];
+  var items = [];
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImg');
   var lbChip = document.getElementById('lbChip');
@@ -888,8 +931,9 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
   }
   function step(d){ idx = (idx + d + items.length) % items.length; render(); }
 
-  document.querySelectorAll('[data-lb]').forEach(function(btn){
-    btn.addEventListener('click', function(){ openLb(parseInt(btn.getAttribute('data-lb'), 10) || 0); });
+  document.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-lb]') : null;
+    if(btn) openLb(parseInt(btn.getAttribute('data-lb'), 10) || 0);
   });
   lbClose.addEventListener('click', closeLb);
   document.getElementById('lbPrev').addEventListener('click', function(){ step(-1); });
@@ -909,6 +953,281 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
       f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
+  /* ---------- film tabs (3 types) ---------- */
+  var FILM = {
+  "mid": {
+    "tabId": "tab-mid",
+    "video": "assets/valuefit-brand-film.mp4",
+    "poster": "assets/film-storyboard.jpg",
+    "posterAlt": "VALUEX · ValueFit 브랜드 소개 영상 6씬 스토리보드",
+    "posterW": 1440,
+    "posterH": 810,
+    "altVideo": "VALUEX · ValueFit 브랜드 소개 영상 (중장년 재창업 · 75초)",
+    "fallback": "브랜드 소개 영상 MP4 내려받기",
+    "label": "BRAND FILM · 중장년 재창업",
+    "title": "VALUEX · ValueFit 브랜드 소개 영상",
+    "meta": "75초 · 6 SCENES · HD 720p",
+    "summary": "멈춰 선 공간과 새로운 도전이 만나 다시 열리는 과정을 여섯 씬으로 담은 브랜드 필름입니다.",
+    "note": "<b>소리 켜고 재생해 보세요.</b> 공실과 고뇌에서 시작해 ValueFit 창업 DNA, 1개월 실전 테스트, 모두의 상생까지 여섯 개의 씬을 담았습니다.",
+    "cta": "브랜드 영상 보기",
+    "storyKo": "베이커리사장님 A · 예비창업주 B",
+    "storyTitle": "빈 베이커리카페가 1개월 테스트로,<br>다시 열리다",
+    "fine": "※ 실사풍 콘셉트 스토리보드(생성 이미지)로 실제 인물·매장이 아닌 대표 사례이며, 실제 거래 성과를 약속하지 않습니다. 양도·양수는 여러 활용 사례 중 하나입니다.",
+    "results": [
+      {
+        "b": "베이커리사장님 A",
+        "s": "월세 부담 해소 · 건강 회복에 집중"
+      },
+      {
+        "b": "예비창업주 B",
+        "s": "검증된 매장을 확신 갖고 인수"
+      },
+      {
+        "b": "상권",
+        "s": "빈 점포 해소 · 유동인구 회복"
+      }
+    ],
+    "cards": [
+      {
+        "src": "assets/story-01.jpg",
+        "chip": "",
+        "title": "베이커리사장님 A",
+        "alt": "빈 시간의 베이커리 매장에서 휴대폰을 보며 고민하는 베이커리사장님 A",
+        "desc": "구조조정과 건강 악화로 월세 부담을 안게 된 50대 베이커리카페 사장. 비어 있는 시간의 매장을 공간으로 등록했습니다."
+      },
+      {
+        "src": "assets/story-02.jpg",
+        "chip": "c-indigo",
+        "title": "예비창업주 B",
+        "alt": "노트북으로 ValueFit을 함께 살펴보는 예비창업주 B 부부",
+        "desc": "퇴직을 앞둔 50대 초반 부부. ValueFit 창업 DNA 추천으로 베이커리카페 적합성을 확인하고, 베이커리사장님 A의 매장과 매칭됐습니다."
+      },
+      {
+        "src": "assets/story-03.jpg",
+        "chip": "",
+        "title": "1개월 실전 테스트",
+        "alt": "앞치마를 입고 손님에게 빵을 건네는 예비창업주 B 부부",
+        "desc": "앞치마를 입고 직접 매장을 운영하며 빵과 커피를 건넸습니다. 매출·동선·손님 반응을 실제로 검증했습니다."
+      },
+      {
+        "src": "assets/story-04.jpg",
+        "chip": "c-mag",
+        "title": "상생 매칭, 다시 열린 문",
+        "alt": "매장에서 악수하며 양도·양수를 마무리하는 베이커리사장님 A와 예비창업주 B",
+        "desc": "1개월 테스트 뒤 연장과 양도·양수로 이어졌습니다. 베이커리사장님 A는 건강 회복에 집중하고, 예비창업주 B는 검증된 매장으로 확신 있게 창업했습니다."
+      }
+    ]
+  },
+  "youth": {
+    "tabId": "tab-youth",
+    "video": "assets/valuefit-youth-film.mp4",
+    "poster": "assets/youth-poster.jpg",
+    "posterAlt": "VALUEX · ValueFit EP.01 청년 창업 지원 영상 스토리보드",
+    "posterW": 1280,
+    "posterH": 720,
+    "altVideo": "VALUEX · ValueFit EP.01 청년 창업 지원 영상 (50초)",
+    "fallback": "청년 창업 지원 영상 MP4 내려받기",
+    "label": "EP.01 · 청년 창업 지원",
+    "title": "VALUEX · ValueFit EP.01 — 청년 창업 지원",
+    "meta": "50초 · 5 SCENES · HD 720p",
+    "summary": "취업의 문이 좁을 때, 비어 있던 상가가 청년의 첫 무대가 되다.",
+    "note": "<b>소리 켜고 재생해 보세요.</b> 현실의 벽에서 시작해 AI 기반 ValueFit 창업 DNA, 일·주·월 단위 실전 검증, 청년과 공간의 상생까지 다섯 씬을 담았습니다.",
+    "cta": "청년 창업 영상 보기",
+    "storyKo": "청년 창업 지원 · EP.01",
+    "storyTitle": "현실의 벽 앞에서,<br>빈 상가가 청년의 첫 무대가 되다",
+    "fine": "※ 실사풍 콘셉트 스토리보드(생성 이미지)로 실제 인물·매장이 아닌 대표 사례이며, 실제 창업·매출 성과를 약속하지 않습니다. 일·주·월 단위 단기활용은 여러 활용 사례 중 하나입니다.",
+    "results": [],
+    "cards": [
+      {
+        "src": "assets/youth-01.jpg",
+        "chip": "",
+        "title": "현실의 벽",
+        "alt": "서울 골목의 작은 상가 앞에서 노트북과 이력서를 안고 서 있는 20대 후반 청년",
+        "desc": "취업의 문은 좁고, 첫 창업은 수천만 원 보증금과 권리금 앞에서 멈춥니다. 전국 일반상가 공실률은 13.7%(2026.3Q), 음식업(자영업) 폐업률은 15.1%(중기부·국세청, 2025)입니다."
+      },
+      {
+        "src": "assets/youth-02.jpg",
+        "chip": "c-indigo",
+        "title": "AI 기반 ValueFit 창업 DNA",
+        "alt": "자금·성향·가용시간·취향·경험·희망 상권 5축을 분석하는 AI 기반 ValueFit 창업 DNA 화면",
+        "desc": "AI 기반 ValueFit 창업 DNA가 자금·성향·가용시간·취향·경험·희망 상권, 5축을 정량 분석합니다. 3단계 추천 엔진이 청년에게 맞는 팝업·디저트·소형 스튜디오 유형과 실제 공실 공간을 연결합니다."
+      },
+      {
+        "src": "assets/youth-03.jpg",
+        "chip": "",
+        "title": "일·주·월 단위 실전 검증",
+        "alt": "팝업·테스트 매장 카운터에서 손님에게 음료를 건네는 청년 창업가",
+        "desc": "무거운 장기 계약 대신, 일·주·월 단위로 비어 있는 상가를 먼저 써 보며 직접 첫 고객을 맞이합니다. 메뉴와 상권, 매출과 손님 반응을 실제로 검증하며 나에게 맞는 창업인지 확인합니다."
+      },
+      {
+        "src": "assets/youth-04.jpg",
+        "chip": "c-mag",
+        "title": "청년과 공간의 상생",
+        "alt": "해 질 녘 불 켜진 골목 상가 앞에서 악수하는 청년 창업가와 공간주",
+        "desc": "청년에게는 실패 부담이 낮은 첫 무대가 되고, 공간주에게는 살아나는 상가가 됩니다. 손님이 줄 선 저녁 골목으로 활기가 돌아오며, 빈 공간은 다시 가치 있는 공간이 됩니다."
+      }
+    ]
+  },
+  "gov": {
+    "tabId": "tab-gov",
+    "video": "assets/valuefit-gov-film.mp4",
+    "poster": "assets/gov-poster.jpg",
+    "posterAlt": "VALUEX · ValueFit EP.02 지자체 상생 모델 영상 스토리보드",
+    "posterW": 1280,
+    "posterH": 720,
+    "altVideo": "VALUEX · ValueFit EP.02 지자체 상생 모델 영상 (50초)",
+    "fallback": "지자체 상생 모델 영상 MP4 내려받기",
+    "label": "EP.02 · 지자체 상생 모델",
+    "title": "VALUEX · ValueFit EP.02 — 지자체 상생 모델",
+    "meta": "50초 · 5 SCENES · HD 720p",
+    "summary": "빈 점포가 다시 불 켜진 골목으로 — 지자체 상생 4단계 매칭 스토리.",
+    "note": "<b>소리 켜고 재생해 보세요.</b> 해질녘 꺼진 불빛에서 시작해 정책과 현장을 잇는 실행 플랫폼, 일·주·월 단위로 다시 열리는 빈 점포, 데이터로 관리하는 지역 상생까지 다섯 씬을 담았습니다.",
+    "cta": "지자체 상생 영상 보기",
+    "storyKo": "지자체 상생 모델 · EP.02",
+    "storyTitle": "빈 점포가 다시 불 켜진 골목으로",
+    "fine": "※ 실사풍 콘셉트 이미지(생성 이미지)로 실제 인물·매장이 아닌 대표 사례이며, 실제 지자체와의 협약이나 거래·성과를 약속하지 않습니다. 주요 광역지자체 및 전국 시군구와의 협력 모델을 함께 만들어 가는 단계입니다.",
+    "results": [],
+    "cards": [
+      {
+        "src": "assets/gov-01.jpg",
+        "chip": "",
+        "title": "해질녘, 꺼진 불빛",
+        "alt": "해질녘 불이 꺼진 지역 상가 거리에서 태블릿의 공실 지도를 들여다보는 지자체 실무자",
+        "desc": "지역 상권의 빈 점포는 늘어나는데, 예산과 공간, 예비 창업자를 연결하는 실행 창구는 여전히 부족합니다. 전국 일반상가 공실률은 13.7%, 세종 일반상가는 22.8%·중대형 30.1%입니다."
+      },
+      {
+        "src": "assets/gov-02.jpg",
+        "chip": "c-indigo",
+        "title": "정책과 현장을 잇는 ValueFit 실행 플랫폼",
+        "alt": "정부·지자체와 청년·중장년 예비창업자, 지역 공간주를 연결하는 ValueFit 실행 플랫폼 구조도",
+        "desc": "ValueFit 실행 플랫폼(공실 DB · AI 창업 DNA · 계약·정산)이 지자체의 정책·예산과 청년·중장년 예비창업자, 지역 공간주를 한곳에서 연결합니다. 정책과 현장을 잇는 공실공간활용예약 실행 파트너로서 사업이 실제 창업 검증으로 이어지도록 돕습니다."
+      },
+      {
+        "src": "assets/gov-03.jpg",
+        "chip": "",
+        "title": "일·주·월 단위로 다시 열리는 빈 점포",
+        "alt": "밝게 리뉴얼된 지역 상가에서 팝업·로컬 스토어를 연 청년 창업가와 중장년 예비창업자",
+        "desc": "비어 있던 점포를 일·주·월 단위로 빠르게 열어, 예산이 실제 창업 검증과 지역 방문객으로 이어지게 합니다. 밝게 리뉴얼된 지역 상가에서 청년 창업가와 중장년 예비창업자가 팝업·로컬 스토어를 열고 손님과 소통합니다."
+      },
+      {
+        "src": "assets/gov-04.jpg",
+        "chip": "c-mag",
+        "title": "데이터로 관리하는 지역 상생의 선순환",
+        "alt": "따뜻하게 불 켜진 지역 상가 거리에서 웃으며 대화하는 상인과 지자체 관계자, 시민",
+        "desc": "거래와 이용 데이터로 성과를 투명하게 관리하고, 따뜻하게 불 켜진 골목에서 시민과 상인, 지자체 관계자가 함께 웃는 지역 상생을 만듭니다. 공실 해소 · 청년 창업 · 중장년 재창업이 데이터 기반 성과 관리로 이어지는 선순환입니다."
+      }
+    ]
+  }
+};
+  var FILM_KEYS = ['mid', 'youth', 'gov'];
+  var filmTabs = Array.prototype.slice.call(document.querySelectorAll('.film-tab'));
+  var filmPanel = document.getElementById('filmPanel');
+  var filmVideo = document.getElementById('filmVideo');
+  var filmLabel = document.getElementById('filmLabel');
+  var filmTitle = document.getElementById('filmTitle');
+  var filmMeta = document.getElementById('filmMeta');
+  var filmSummary = document.getElementById('filmSummary');
+  var filmNote = document.getElementById('filmNote');
+  var filmFallback = document.getElementById('filmFallback');
+  var storyKo = document.getElementById('storyKo');
+  var storyTitle = document.getElementById('storyTitle');
+  var storyGrid = document.getElementById('storyGrid');
+  var storyResults = document.getElementById('storyResults');
+  var storyFine = document.getElementById('storyFine');
+  var filmActive = 'mid';
+  var ZOOM_SVG = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
+
+  function escHtml(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function filmCardHtml(c, i){
+    var n = pad(i + 1);
+    return '<button class="story-card" type="button" data-lb="' + i + '" aria-label="스토리보드 ' + n + ' 크게 보기 — ' + escHtml(c.title) + '">' +
+      '<div class="story-media">' +
+        '<img src="' + c.src + '" alt="' + escHtml(c.alt) + '" width="1280" height="720" loading="lazy">' +
+        '<span class="story-chip' + (c.chip ? ' ' + c.chip : '') + '">' + n + '</span>' +
+        '<span class="story-zoom" aria-hidden="true">' + ZOOM_SVG + '</span>' +
+      '</div>' +
+      '<div class="story-body"><h4>' + escHtml(c.title) + '</h4><p>' + escHtml(c.desc) + '</p></div>' +
+    '</button>';
+  }
+  function renderFilmTab(key, moveFocus){
+    var d = FILM[key];
+    if(!d) return;
+    filmActive = key;
+    filmTabs.forEach(function(t){
+      var on = t.getAttribute('data-tab') === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if(on && moveFocus) t.focus();
+    });
+    filmPanel.setAttribute('aria-labelledby', d.tabId);
+
+    if(filmVideo){
+      /* 현재 재생 중이면 멈추고, 새 유형의 영상 소스·포스터로 교체 */
+      if(!filmVideo.paused) filmVideo.pause();
+      if(filmVideo.getAttribute('src') !== d.video){
+        filmVideo.setAttribute('poster', d.poster);
+        filmVideo.setAttribute('aria-label', d.altVideo);
+        filmVideo.setAttribute('preload', 'auto');
+        filmVideo.setAttribute('src', d.video);
+        if(filmFallback){
+          filmFallback.setAttribute('href', d.video);
+          filmFallback.textContent = d.fallback;
+        }
+        filmVideo.load();
+      }
+      filmVideo.setAttribute('poster', d.poster);
+    } else {
+      /* 미니앱: 포스터·링크만 전환 (MP4는 번들하지 않음) */
+      var posterImg = document.getElementById('filmPoster');
+      if(posterImg){
+        posterImg.setAttribute('src', d.poster);
+        posterImg.setAttribute('alt', d.posterAlt);
+        posterImg.setAttribute('width', d.posterW);
+        posterImg.setAttribute('height', d.posterH);
+      }
+      var mediaLink = document.getElementById('filmMediaLink');
+      if(mediaLink) mediaLink.setAttribute('aria-label', d.altVideo + ' 보기 — valux.kr 이동');
+      var ctaText = document.getElementById('filmCtaText');
+      if(ctaText) ctaText.textContent = d.cta;
+    }
+
+    filmLabel.textContent = d.label;
+    filmTitle.textContent = d.title;
+    filmMeta.textContent = d.meta;
+    filmSummary.textContent = d.summary;
+    filmNote.innerHTML = d.note;
+    storyKo.textContent = d.storyKo;
+    storyTitle.innerHTML = d.storyTitle;
+    storyGrid.innerHTML = d.cards.map(filmCardHtml).join('');
+    items = d.cards.map(function(c, i){ return {src:c.src, chip:pad(i + 1), title:c.title, desc:c.desc}; });
+    if(d.results && d.results.length){
+      storyResults.innerHTML = d.results.map(function(r){
+        return '<div class="result"><b>' + escHtml(r.b) + '</b><span>' + escHtml(r.s) + '</span></div>';
+      }).join('');
+      storyResults.hidden = false;
+    } else {
+      storyResults.innerHTML = '';
+      storyResults.hidden = true;
+    }
+    storyFine.textContent = d.fine;
+  }
+  filmTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ renderFilmTab(tab.getAttribute('data-tab'), false); });
+    tab.addEventListener('keydown', function(e){
+      var i = FILM_KEYS.indexOf(tab.getAttribute('data-tab'));
+      var n = -1;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % FILM_KEYS.length;
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + FILM_KEYS.length) % FILM_KEYS.length;
+      else if(e.key === 'Home') n = 0;
+      else if(e.key === 'End') n = FILM_KEYS.length - 1;
+      if(n >= 0){ e.preventDefault(); renderFilmTab(FILM_KEYS[n], true); }
+    });
+  });
+  items = FILM.mid.cards.map(function(c, i){ return {src:c.src, chip:pad(i + 1), title:c.title, desc:c.desc}; });
+
+
 })();
 </script>
 </body>
